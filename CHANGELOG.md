@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `costshare-lab/`: standalone kind + Kubecost lab with team-labelled workloads (red / blue / yellow), `kc-costshare.sh` (team cost with shared namespaces and idle, reconciliation, Allocation API calls), cost-sharing guide and demo script.
+
 ## 1.2.0
 - `kcctl pause` / `kcctl resume`: spin the lab down and up without losing data.
   - Pause refuses while a resize is in flight, takes the repo variables off so workflows skip, stops the cluster, and stops Colima if unused.
