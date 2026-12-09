@@ -151,6 +151,9 @@ For read-only data testing against the public demo:
 KUBECOST_URL=https://demo.kubecost.io KUBECOST_CLUSTER=kc-demo-prod KCRESIZE_NAMESPACES=kubecost-v3 KCRESIZE_STATE=file python3 -m kcresize plan
 ```
 
+## Cost sharing lab
+[`costshare-lab/`](costshare-lab/README.md) is a standalone kind + Kubecost lab with three team-labelled workloads (red / blue / yellow). `kc-costshare.sh` shares platform namespaces and idle cost across the teams and prints the Allocation API calls; [`DEMO.md`](costshare-lab/DEMO.md) is a step-by-step demo script. It does not use `kcctl`.
+
 ## Lab: spin up, test, spin down
 [`lab/`](lab/README.md) builds a kind + Kubecost 3.3.1 lab on macOS (Colima) or EC2, driven by `kcctl`.
 - **Settings:** every name (cluster, port, people, runner) comes from `lab/lab.env`.
@@ -206,6 +209,7 @@ kcresize/                     package: kubecost.py (API client) planner.py (guar
 examples/                     consumer workflow, config, sample payloads for every channel, Slack app manifest
 gateway/                      Slack/Teams/webhook → repository_dispatch relay (+ Dockerfile, k8s.yaml)
 lab/                          kind + Kubecost lab, sample workloads, setup, local e2e
+costshare-lab/                standalone team-labelled lab + Kubecost cost sharing by team (demo, API calls)
 docs/                         architecture, notifications, verified Kubecost API notes
 tests/                        unit + end-to-end tests against in-process Kubecost and GitHub stand-ins
 ```
